@@ -1,0 +1,3 @@
+com\company\audit\autoconfigure\AuditAutoConfiguration.class
+META-INF\spring-configuration-metadata.json
+com\company\audit\autoconfigure\AuditProperties.class
