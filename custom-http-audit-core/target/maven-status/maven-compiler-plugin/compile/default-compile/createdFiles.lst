@@ -1,1 +1,4 @@
+com\company\audit\core\RequestAuditFilter$AuditConfiguration.class
+com\company\audit\core\RequestAuditFilter$AuditTiming.class
 com\company\audit\core\RequestAuditFilter.class
+com\company\audit\core\RequestAuditFilter$RequestContext.class

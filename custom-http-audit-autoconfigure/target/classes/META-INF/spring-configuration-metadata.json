@@ -6,28 +6,6 @@
       "sourceType": "com.company.audit.autoconfigure.AuditProperties"
     }
   ],
-  "properties": [
-    {
-      "name": "company.audit.enabled",
-      "type": "java.lang.Boolean",
-      "description": "Enables or disables auditing globally.",
-      "sourceType": "com.company.audit.autoconfigure.AuditProperties",
-      "defaultValue": true
-    },
-    {
-      "name": "company.audit.include-headers",
-      "type": "java.lang.Boolean",
-      "description": "Whether to log sensitive headers.",
-      "sourceType": "com.company.audit.autoconfigure.AuditProperties",
-      "defaultValue": false
-    },
-    {
-      "name": "company.audit.service-name",
-      "type": "java.lang.String",
-      "description": "Service name for logs. If not defined, uses 'unknown'.",
-      "sourceType": "com.company.audit.autoconfigure.AuditProperties",
-      "defaultValue": "unknown"
-    }
-  ],
+  "properties": [],
   "hints": []
 }

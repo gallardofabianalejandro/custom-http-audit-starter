@@ -2,45 +2,57 @@ package com.company.audit.autoconfigure;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+/**
+ * Configuration properties for HTTP audit functionality.
+ * Uses Java Record for immutable configuration with Spring Boot binding.
+ */
 @ConfigurationProperties(prefix = "company.audit")
-public class AuditProperties {
+public record AuditProperties(
+
+        /**
+         * Enables or disables auditing globally.
+         */
+        boolean enabled,
+
+        /**
+         * Service name for logs. If not defined, uses 'unknown'.
+         */
+        String serviceName,
+
+        /**
+         * Whether to log sensitive headers.
+         */
+        boolean includeHeaders
+
+) {
+
+    public static final String UNKNOWN = "unknown";
 
     /**
-     * Enables or disables auditing globally.
+     * Default constructor with sensible defaults for Spring Boot binding.
      */
-    private boolean enabled = true;
+    public AuditProperties() {
+        this(true, UNKNOWN, false);
+    }
 
     /**
-     * Service name for logs. If not defined, uses 'unknown'.
+     * Constructor for partial configuration (service name defaults).
      */
-    private String serviceName = "unknown";
+    public AuditProperties(boolean enabled, boolean includeHeaders) {
+        this(enabled, UNKNOWN, includeHeaders);
+    }
 
     /**
-     * Whether to log sensitive headers.
+     * Factory method for enabled audit with custom service name.
      */
-    private boolean includeHeaders = false;
-
-    public boolean isEnabled() {
-        return enabled;
+    public static AuditProperties enabled(String serviceName) {
+        return new AuditProperties(true, serviceName, false);
     }
 
-    public void setEnabled(boolean enabled) {
-        this.enabled = enabled;
-    }
-
-    public String getServiceName() {
-        return serviceName;
-    }
-
-    public void setServiceName(String serviceName) {
-        this.serviceName = serviceName;
-    }
-
-    public boolean isIncludeHeaders() {
-        return includeHeaders;
-    }
-
-    public void setIncludeHeaders(boolean includeHeaders) {
-        this.includeHeaders = includeHeaders;
+    /**
+     * Factory method for disabled audit.
+     */
+    public static AuditProperties disabled() {
+        return new AuditProperties(false, UNKNOWN, false);
     }
 }

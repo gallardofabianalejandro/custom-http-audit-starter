@@ -12,6 +12,16 @@ This starter automatically injects a filter that logs structured audit informati
 
 It uses Mapped Diagnostic Context (MDC) for enhanced observability in distributed systems.
 
+## Modern Java Features
+
+This starter leverages modern Java 21+ features for clean, maintainable code:
+
+- **Java Records**: Immutable configuration with `AuditProperties` and data transfer objects
+- **Text Blocks**: Multi-line string templates for audit log formatting
+- **Var Keyword**: Local variable type inference for cleaner code
+- **Pattern Matching**: Enhanced null-safety and type checking
+- **Modern Testing**: JUnit 5 with comprehensive test coverage
+
 ## Installation
 
 Add the dependency to your Spring Boot project:
